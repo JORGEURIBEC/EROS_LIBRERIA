@@ -1,0 +1,404 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:design="http://flowable.org/design" xmlns:flowable="http://flowable.org/bpmn" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://flowable.org/test" exporter="Flowable Design" exporterVersion="2025.2.04" design:palette="flowable-work-process-palette">
+  <process id="erosLibreriaEntregable3Corregido" name="Eros Librería - Entregable 3 corregido" isExecutable="true" flowable:candidateStarterGroups="flowableUser">
+    <documentation>Proceso BPMN corregido para Entregable 3: flujo principal de gestión de pedidos con propuesta, aprobación, abono, producción, pago final, entrega y cierre.</documentation><extensionElements>
+      <design:stencilid>BPMNDiagram</design:stencilid>
+      <design:creationdate>2026-04-27T00:00:00.000Z</design:creationdate>
+      <design:modificationdate>2026-04-27T00:00:00.000Z</design:modificationdate>
+    </extensionElements>
+    <startEvent id="startnoneevent1" name="Inicio pedido" flowable:initiator="initiator" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:work-form-field-validation>false</flowable:work-form-field-validation>
+        <design:stencilid>StartNoneEvent</design:stencilid>
+        <design:display_ref_in_diagram>true</design:display_ref_in_diagram>
+      </extensionElements>
+    </startEvent>
+    <userTask id="FormTask_1" name="Ingreso pedido" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <serviceTask id="ServiceTask_RegistrarPedido" name="Registrar pedido" flowable:type="external-worker" flowable:topic="registrar-pedido">
+      <extensionElements>
+        <design:stencilid>ExternalWorkerTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <userTask id="UserTask_ElaborarPropuesta" name="Elaborar propuesta" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="UserTask_EnviarPropuesta" name="Enviar propuesta al cliente" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <exclusiveGateway id="Gateway_ApruebaPropuesta" name="¿Cliente aprueba propuesta?" default="Flow_NoAprueba">
+      <extensionElements>
+        <design:stencilid>ExclusiveGateway</design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <userTask id="UserTask_AjustarPropuesta" name="Ajustar propuesta" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="UserTask_RegistrarAbono" name="Registrar abono 50%" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <exclusiveGateway id="Gateway_AbonoRecibido" name="¿Abono recibido?" default="Flow_AbonoNo">
+      <extensionElements>
+        <design:stencilid>ExclusiveGateway</design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <userTask id="UserTask_GestionarAbonoPendiente" name="Gestionar abono pendiente" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="UserTask_IniciarProduccion" name="Iniciar producción" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="UserTask_FinalizarProduccion" name="Finalizar producción" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <serviceTask id="ServiceTask_MarcarListo" name="Marcar listo para entrega" flowable:type="external-worker" flowable:topic="marcar-listo-entrega">
+      <extensionElements>
+        <design:stencilid>ExternalWorkerTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <userTask id="UserTask_RegistrarPagoFinal" name="Registrar pago final" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <exclusiveGateway id="Gateway_PagoFinalRecibido" name="¿Pago final recibido?" default="Flow_PagoNo">
+      <extensionElements>
+        <design:stencilid>ExclusiveGateway</design:stencilid>
+      </extensionElements>
+    </exclusiveGateway>
+    <userTask id="UserTask_GestionarPagoPendiente" name="Gestionar pago pendiente" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <userTask id="UserTask_EntregarPedido" name="Entregar pedido" flowable:assignee="${initiator}" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:task-candidates-type>all</flowable:task-candidates-type>
+        <design:stencilid>UserTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </userTask>
+    <serviceTask id="ServiceTask_CerrarPedido" name="Cerrar pedido" flowable:type="external-worker" flowable:topic="cerrar-pedido">
+      <extensionElements>
+        <design:stencilid>ExternalWorkerTask</design:stencilid>
+        <design:stencilsuperid>Task</design:stencilsuperid>
+      </extensionElements>
+    </serviceTask>
+    <endEvent id="EndNoneEvent_31" name="Pedido completado">
+      <extensionElements>
+        <design:stencilid>EndNoneEvent</design:stencilid>
+        <design:display_ref_in_diagram>true</design:display_ref_in_diagram>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="SequenceFlow_1" sourceRef="startnoneevent1" targetRef="FormTask_1">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_2" sourceRef="FormTask_1" targetRef="ServiceTask_RegistrarPedido">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_3" sourceRef="ServiceTask_RegistrarPedido" targetRef="UserTask_ElaborarPropuesta">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_4" sourceRef="UserTask_ElaborarPropuesta" targetRef="UserTask_EnviarPropuesta">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_5" sourceRef="UserTask_EnviarPropuesta" targetRef="Gateway_ApruebaPropuesta">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_SiAprueba" sourceRef="Gateway_ApruebaPropuesta" targetRef="UserTask_RegistrarAbono" name="Sí">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${clienteAprueba == true}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_NoAprueba" sourceRef="Gateway_ApruebaPropuesta" targetRef="UserTask_AjustarPropuesta" name="No">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${clienteAprueba == false}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_6" sourceRef="UserTask_AjustarPropuesta" targetRef="UserTask_EnviarPropuesta">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_7" sourceRef="UserTask_RegistrarAbono" targetRef="Gateway_AbonoRecibido">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_AbonoSi" sourceRef="Gateway_AbonoRecibido" targetRef="UserTask_IniciarProduccion" name="Sí">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${abonoRecibido == true}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_AbonoNo" sourceRef="Gateway_AbonoRecibido" targetRef="UserTask_GestionarAbonoPendiente" name="No">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${abonoRecibido == false}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_8" sourceRef="UserTask_GestionarAbonoPendiente" targetRef="UserTask_RegistrarAbono">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_9" sourceRef="UserTask_IniciarProduccion" targetRef="UserTask_FinalizarProduccion">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_10" sourceRef="UserTask_FinalizarProduccion" targetRef="ServiceTask_MarcarListo">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_11" sourceRef="ServiceTask_MarcarListo" targetRef="UserTask_RegistrarPagoFinal">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_12" sourceRef="UserTask_RegistrarPagoFinal" targetRef="Gateway_PagoFinalRecibido">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_PagoSi" sourceRef="Gateway_PagoFinalRecibido" targetRef="UserTask_EntregarPedido" name="Sí">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${pagoFinalRecibido == true}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="Flow_PagoNo" sourceRef="Gateway_PagoFinalRecibido" targetRef="UserTask_GestionarPagoPendiente" name="No">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${pagoFinalRecibido == false}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_13" sourceRef="UserTask_GestionarPagoPendiente" targetRef="UserTask_RegistrarPagoFinal">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_14" sourceRef="UserTask_EntregarPedido" targetRef="ServiceTask_CerrarPedido">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_15" sourceRef="ServiceTask_CerrarPedido" targetRef="EndNoneEvent_31">
+      <extensionElements>
+        <design:stencilid>SequenceFlow</design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_erosLibreriaEntregable3">
+    <bpmndi:BPMNPlane bpmnElement="erosLibreriaEntregable3" id="BPMNPlane_erosLibreriaEntregable3">
+      <bpmndi:BPMNShape bpmnElement="startnoneevent1" id="BPMNShape_startnoneevent1">
+        <omgdc:Bounds x="80" y="260" width="30" height="30"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="60" y="294" width="70" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="FormTask_1" id="BPMNShape_FormTask_1">
+        <omgdc:Bounds x="160" y="235" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ServiceTask_RegistrarPedido" id="BPMNShape_ServiceTask_RegistrarPedido">
+        <omgdc:Bounds x="320" y="235" width="100" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_ElaborarPropuesta" id="BPMNShape_UserTask_ElaborarPropuesta">
+        <omgdc:Bounds x="480" y="235" width="110" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_EnviarPropuesta" id="BPMNShape_UserTask_EnviarPropuesta">
+        <omgdc:Bounds x="650" y="235" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_ApruebaPropuesta" id="BPMNShape_Gateway_ApruebaPropuesta">
+        <omgdc:Bounds x="840" y="250" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_AjustarPropuesta" id="BPMNShape_UserTask_AjustarPropuesta">
+        <omgdc:Bounds x="820" y="80" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_RegistrarAbono" id="BPMNShape_UserTask_RegistrarAbono">
+        <omgdc:Bounds x="980" y="235" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_AbonoRecibido" id="BPMNShape_Gateway_AbonoRecibido">
+        <omgdc:Bounds x="1150" y="250" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_GestionarAbonoPendiente" id="BPMNShape_UserTask_GestionarAbonoPendiente">
+        <omgdc:Bounds x="1130" y="80" width="150" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_IniciarProduccion" id="BPMNShape_UserTask_IniciarProduccion">
+        <omgdc:Bounds x="1310" y="235" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_FinalizarProduccion" id="BPMNShape_UserTask_FinalizarProduccion">
+        <omgdc:Bounds x="1470" y="235" width="130" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ServiceTask_MarcarListo" id="BPMNShape_ServiceTask_MarcarListo">
+        <omgdc:Bounds x="1640" y="235" width="130" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_RegistrarPagoFinal" id="BPMNShape_UserTask_RegistrarPagoFinal">
+        <omgdc:Bounds x="1810" y="235" width="130" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="Gateway_PagoFinalRecibido" id="BPMNShape_Gateway_PagoFinalRecibido">
+        <omgdc:Bounds x="2000" y="250" width="40" height="40"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_GestionarPagoPendiente" id="BPMNShape_UserTask_GestionarPagoPendiente">
+        <omgdc:Bounds x="1980" y="80" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="UserTask_EntregarPedido" id="BPMNShape_UserTask_EntregarPedido">
+        <omgdc:Bounds x="2170" y="235" width="120" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ServiceTask_CerrarPedido" id="BPMNShape_ServiceTask_CerrarPedido">
+        <omgdc:Bounds x="2330" y="235" width="110" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="EndNoneEvent_31" id="BPMNShape_EndNoneEvent_31">
+        <omgdc:Bounds x="2480" y="261" width="28" height="28"/>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2440" y="305" width="110" height="18"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_1" id="BPMNEdge_SequenceFlow_1" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="110" y="275"/>
+        <omgdi:waypoint x="160" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_2" id="BPMNEdge_SequenceFlow_2" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="260" y="275"/>
+        <omgdi:waypoint x="320" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_3" id="BPMNEdge_SequenceFlow_3" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="420" y="275"/>
+        <omgdi:waypoint x="480" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_4" id="BPMNEdge_SequenceFlow_4" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="590" y="275"/>
+        <omgdi:waypoint x="650" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_5" id="BPMNEdge_SequenceFlow_5" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="770" y="275"/>
+        <omgdi:waypoint x="840" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_SiAprueba" id="BPMNEdge_Flow_SiAprueba" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="880" y="270"/>
+        <omgdi:waypoint x="980" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_NoAprueba" id="BPMNEdge_Flow_NoAprueba" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="860" y="250"/>
+        <omgdi:waypoint x="860" y="160"/>
+        <omgdi:waypoint x="820" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_6" id="BPMNEdge_SequenceFlow_6" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="940" y="160"/>
+        <omgdi:waypoint x="960" y="160"/>
+        <omgdi:waypoint x="960" y="275"/>
+        <omgdi:waypoint x="650" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_7" id="BPMNEdge_SequenceFlow_7" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1100" y="275"/>
+        <omgdi:waypoint x="1150" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_AbonoSi" id="BPMNEdge_Flow_AbonoSi" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1190" y="270"/>
+        <omgdi:waypoint x="1310" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_AbonoNo" id="BPMNEdge_Flow_AbonoNo" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1170" y="250"/>
+        <omgdi:waypoint x="1170" y="160"/>
+        <omgdi:waypoint x="1130" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_8" id="BPMNEdge_SequenceFlow_8" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1280" y="160"/>
+        <omgdi:waypoint x="1300" y="160"/>
+        <omgdi:waypoint x="1300" y="275"/>
+        <omgdi:waypoint x="980" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_9" id="BPMNEdge_SequenceFlow_9" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1430" y="275"/>
+        <omgdi:waypoint x="1470" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_10" id="BPMNEdge_SequenceFlow_10" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1600" y="275"/>
+        <omgdi:waypoint x="1640" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_11" id="BPMNEdge_SequenceFlow_11" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1770" y="275"/>
+        <omgdi:waypoint x="1810" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_12" id="BPMNEdge_SequenceFlow_12" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="1940" y="275"/>
+        <omgdi:waypoint x="2000" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_PagoSi" id="BPMNEdge_Flow_PagoSi" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="2040" y="270"/>
+        <omgdi:waypoint x="2170" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="Flow_PagoNo" id="BPMNEdge_Flow_PagoNo" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="2020" y="250"/>
+        <omgdi:waypoint x="2020" y="160"/>
+        <omgdi:waypoint x="1980" y="160"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_13" id="BPMNEdge_SequenceFlow_13" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="2140" y="160"/>
+        <omgdi:waypoint x="2160" y="160"/>
+        <omgdi:waypoint x="2160" y="275"/>
+        <omgdi:waypoint x="1810" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_14" id="BPMNEdge_SequenceFlow_14" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="2290" y="275"/>
+        <omgdi:waypoint x="2330" y="275"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_15" id="BPMNEdge_SequenceFlow_15" flowable:sourceDockerX="0" flowable:sourceDockerY="0" flowable:targetDockerX="0" flowable:targetDockerY="0">
+        <omgdi:waypoint x="2440" y="275"/>
+        <omgdi:waypoint x="2480" y="275"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
