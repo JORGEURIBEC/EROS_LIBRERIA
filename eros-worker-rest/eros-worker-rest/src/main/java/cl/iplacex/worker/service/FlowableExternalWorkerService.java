@@ -35,7 +35,7 @@ public class FlowableExternalWorkerService {
     @Scheduled(fixedDelay = 10000)
     public void pollExternalJobs() {
         try {
-            String acquireUrl = properties.flowableBaseUrl() + "/external-worker-jobs/acquire";
+            String acquireUrl = properties.flowableBaseUrl() + "/acquire/jobs";
 
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -88,7 +88,7 @@ public class FlowableExternalWorkerService {
     }
 
     private void completarJob(String jobId) {
-        String completeUrl = properties.flowableBaseUrl() + "/external-worker-jobs/" + jobId + "/complete";
+        String completeUrl = properties.flowableBaseUrl() + "/acquire/jobs/" + jobId + "/complete";
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);

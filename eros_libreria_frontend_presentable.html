@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eros Librería | Panel de Gestión</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --primary:#2563eb;
+      --primary-dark:#1d4ed8;
+      --success:#15803d;
+      --warning:#b45309;
+      --danger:#b91c1c;
+      --shadow:0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius:18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #e8f0ff 0%, transparent 35%),
+        radial-gradient(circle at top right, #eef8ff 0%, transparent 30%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    .topbar{
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color:white;
+      padding:28px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    .brand{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .brand h1{
+      margin:0 0 6px 0;
+      font-size:30px;
+      letter-spacing:.3px;
+    }
+
+    .brand p{
+      margin:0;
+      color:#dbeafe;
+    }
+
+    .badge{
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:13px;
+    }
+
+    .content{
+      margin-top:24px;
+      padding-bottom:40px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:20px;
+      margin-bottom:22px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+
+    .card h2{
+      margin:0 0 8px 0;
+      font-size:22px;
+    }
+
+    .sub{
+      color:var(--muted);
+      margin:0 0 16px 0;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+
+    .stat{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:#fafcff;
+    }
+
+    .stat .label{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:8px;
+    }
+
+    .stat .value{
+      font-size:28px;
+      font-weight:700;
+      color:#111827;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:14px;
+    }
+
+    label{
+      display:block;
+      font-size:14px;
+      font-weight:600;
+      margin-bottom:7px;
+    }
+
+    input, select, textarea{
+      width:100%;
+      border:1px solid #d1d5db;
+      border-radius:12px;
+      padding:12px 13px;
+      font-size:14px;
+      background:white;
+      color:var(--text);
+      transition:.18s ease;
+      outline:none;
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color:#60a5fa;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .10);
+    }
+
+    textarea{
+      min-height:100px;
+      resize:vertical;
+    }
+
+    .row{ margin-top:14px; }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:12px 16px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      color:white;
+      background:var(--primary);
+      transition:.18s ease;
+    }
+
+    button:hover{ transform: translateY(-1px); background:var(--primary-dark); }
+    button.secondary{ background:#475569; }
+    button.success{ background:var(--success); }
+    button.warning{ background:var(--warning); }
+    button.danger{ background:var(--danger); }
+
+    .section{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:20px;
+      margin-bottom:20px;
+    }
+
+    .msg{
+      display:none;
+      margin-top:16px;
+      padding:14px;
+      border-radius:12px;
+      white-space:pre-wrap;
+      font-size:13px;
+      line-height:1.5;
+      border:1px solid #cfe3ff;
+      background:#eef6ff;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      border:1px solid var(--border);
+      border-radius:16px;
+      margin-top:14px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:980px;
+      background:white;
+    }
+
+    th, td{
+      padding:12px 14px;
+      border-bottom:1px solid var(--border);
+      text-align:left;
+      vertical-align:top;
+      font-size:14px;
+    }
+
+    th{
+      background:#f8fafc;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.4px;
+      color:#475569;
+    }
+
+    tr:hover td{
+      background:#fafcff;
+    }
+
+    .status{
+      display:inline-block;
+      padding:6px 11px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      background:#e8eefc;
+      color:#1e3a8a;
+    }
+
+    .footer-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width: 920px){
+      .hero, .section{
+        grid-template-columns: 1fr;
+      }
+      .stats{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap brand">
+      <div>
+        <h1>Eros Librería e Impresiones</h1>
+        <p>Panel de gestión de pedidos para el examen final de Integración de Plataformas.</p>
+      </div>
+      <div class="badge">API objetivo: http://localhost:8081/pedidos</div>
+    </div>
+  </header>
+
+  <main class="wrap content">
+    <section class="hero">
+      <div class="card">
+        <h2>Resumen del sistema</h2>
+        <p class="sub">
+          Esta interfaz web permite registrar pedidos, visualizar el avance del proceso
+          y ejecutar acciones clave del ciclo de negocio: abono, pago final, entrega y cierre.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Pedidos registrados</div>
+            <div class="value" id="totalPedidos">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Pedidos cerrados</div>
+            <div class="value" id="totalCerrados">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Pedidos en curso</div>
+            <div class="value" id="totalActivos">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Acceso rápido</h2>
+        <p class="sub">Utiliza estas acciones para refrescar el panel o consultar información.</p>
+        <div class="actions">
+          <button onclick="cargarPedidos()">Actualizar panel</button>
+          <button class="secondary" onclick="limpiarFormularios()">Limpiar formularios</button>
+        </div>
+        <p class="footer-note">
+          Recomendación: mantén ejecutándose <strong>eros-pedidos-rest</strong> en el puerto <strong>8081</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>Registrar nuevo pedido</h2>
+        <p class="sub">Completa los datos del cliente y del requerimiento para crear un nuevo pedido.</p>
+
+        <div class="grid">
+          <div>
+            <label for="cliente">Cliente</label>
+            <input id="cliente" type="text" placeholder="Ej: Juan Pérez" />
+          </div>
+          <div>
+            <label for="canal">Canal</label>
+            <select id="canal">
+              <option>WhatsApp</option>
+              <option>Redes Sociales</option>
+              <option>Presencial</option>
+            </select>
+          </div>
+          <div>
+            <label for="prioridad">Prioridad</label>
+            <select id="prioridad">
+              <option>Baja</option>
+              <option selected>Media</option>
+              <option>Alta</option>
+            </select>
+          </div>
+          <div>
+            <label for="fechaEntrega">Fecha comprometida</label>
+            <input id="fechaEntrega" type="date" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="descripcion">Descripción del pedido</label>
+          <textarea id="descripcion" placeholder="Describe el trabajo solicitado por el cliente..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button onclick="crearPedido()">Registrar pedido</button>
+          <button class="secondary" onclick="cargarPedidos()">Ver pedidos</button>
+        </div>
+
+        <div id="mensajeCrear" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Consulta de pedido</h2>
+        <p class="sub">Busca un pedido específico para revisar su información actualizada.</p>
+
+        <div class="grid">
+          <div>
+            <label for="pedidoId">ID del pedido</label>
+            <input id="pedidoId" type="number" min="1" placeholder="Ej: 1" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button onclick="buscarPedido()">Buscar pedido</button>
+        </div>
+
+        <div id="detallePedido" class="msg"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>Gestión de estados y acciones</h2>
+      <p class="sub">
+        Aplica cambios al pedido seleccionado para simular su avance dentro del proceso del negocio.
+      </p>
+
+      <div class="grid">
+        <div>
+          <label for="accionId">ID del pedido</label>
+          <input id="accionId" type="number" min="1" placeholder="Ej: 1" />
+        </div>
+        <div>
+          <label for="nuevoEstado">Cambio manual de estado</label>
+          <select id="nuevoEstado">
+            <option>PEDIDO_RECIBIDO</option>
+            <option>PROPUESTA_ENVIADA</option>
+            <option>ABONO_REGISTRADO</option>
+            <option>EN_PRODUCCION</option>
+            <option>LISTO_PARA_ENTREGA</option>
+            <option>PAGO_FINAL_REGISTRADO</option>
+            <option>ENTREGADO</option>
+            <option>CERRADO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="secondary" onclick="actualizarEstado()">Actualizar estado</button>
+        <button class="success" onclick="registrarAbono()">Registrar abono</button>
+        <button class="warning" onclick="registrarPagoFinal()">Registrar pago final</button>
+        <button onclick="marcarEntregado()">Marcar entregado</button>
+        <button class="danger" onclick="cerrarPedido()">Cerrar pedido</button>
+      </div>
+
+      <div id="mensajeAccion" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>Listado general de pedidos</h2>
+      <p class="sub">Visualiza todos los pedidos registrados, su estado y el avance de los pagos.</p>
+      <div class="actions">
+        <button onclick="cargarPedidos()">Actualizar listado</button>
+      </div>
+      <div id="tablaPedidos" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "http://localhost:8081/pedidos";
+
+    function mostrarMensaje(id, contenido, esError = false) {
+      const box = document.getElementById(id);
+      box.style.display = "block";
+      box.style.background = esError ? "#fff1f1" : "#eef6ff";
+      box.style.borderColor = esError ? "#f5b5b5" : "#cfe3ff";
+      box.textContent = typeof contenido === "string" ? contenido : JSON.stringify(contenido, null, 2);
+    }
+
+    function limpiarFormularios() {
+      ["cliente","descripcion","pedidoId","accionId"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("canal").value = "WhatsApp";
+      document.getElementById("prioridad").value = "Media";
+      document.getElementById("nuevoEstado").value = "PEDIDO_RECIBIDO";
+      document.getElementById("mensajeCrear").style.display = "none";
+      document.getElementById("detallePedido").style.display = "none";
+      document.getElementById("mensajeAccion").style.display = "none";
+    }
+
+    async function crearPedido() {
+      const body = {
+        cliente: document.getElementById("cliente").value,
+        canal: document.getElementById("canal").value,
+        descripcion: document.getElementById("descripcion").value,
+        prioridad: document.getElementById("prioridad").value,
+        fechaEntrega: document.getElementById("fechaEntrega").value
+      };
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+        mostrarMensaje("mensajeCrear", data, !response.ok);
+        cargarPedidos();
+      } catch (error) {
+        mostrarMensaje("mensajeCrear", "Error al conectar con la API: " + error.message, true);
+      }
+    }
+
+    async function cargarPedidos() {
+      const contenedor = document.getElementById("tablaPedidos");
+      try {
+        const response = await fetch(API_URL);
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+          contenedor.innerHTML = "<div style='padding:16px;'>No hay pedidos registrados.</div>";
+          actualizarIndicadores([]);
+          return;
+        }
+
+        let html = `
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Canal</th>
+                <th>Descripción</th>
+                <th>Prioridad</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Abono</th>
+                <th>Pago final</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        data.forEach(p => {
+          html += `
+            <tr>
+              <td>${p.id ?? ""}</td>
+              <td>${p.cliente ?? ""}</td>
+              <td>${p.canal ?? ""}</td>
+              <td>${p.descripcion ?? ""}</td>
+              <td>${p.prioridad ?? ""}</td>
+              <td>${p.fechaEntrega ?? ""}</td>
+              <td><span class="status">${p.estado ?? ""}</span></td>
+              <td>${p.abonoRegistrado ? "Sí" : "No"}</td>
+              <td>${p.pagoFinalRegistrado ? "Sí" : "No"}</td>
+            </tr>
+          `;
+        });
+
+        html += "</tbody></table>";
+        contenedor.innerHTML = html;
+        actualizarIndicadores(data);
+      } catch (error) {
+        contenedor.innerHTML = "<div style='padding:16px;'>Error al cargar pedidos: " + error.message + "</div>";
+      }
+    }
+
+    function actualizarIndicadores(data) {
+      const total = data.length;
+      const cerrados = data.filter(p => p.estado === "CERRADO").length;
+      const activos = total - cerrados;
+
+      document.getElementById("totalPedidos").textContent = total;
+      document.getElementById("totalCerrados").textContent = cerrados;
+      document.getElementById("totalActivos").textContent = activos;
+    }
+
+    async function buscarPedido() {
+      const id = document.getElementById("pedidoId").value;
+      if (!id) {
+        mostrarMensaje("detallePedido", "Debes ingresar un ID.", true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/${id}`);
+        const data = await response.json();
+        mostrarMensaje("detallePedido", data, !response.ok);
+      } catch (error) {
+        mostrarMensaje("detallePedido", "Error al buscar pedido: " + error.message, true);
+      }
+    }
+
+    function obtenerAccionId() {
+      return document.getElementById("accionId").value;
+    }
+
+    async function actualizarEstado() {
+      const id = obtenerAccionId();
+      const estado = document.getElementById("nuevoEstado").value;
+      if (!id) {
+        mostrarMensaje("mensajeAccion", "Debes ingresar un ID de pedido.", true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/${id}/estado`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ estado })
+        });
+        const data = await response.json();
+        mostrarMensaje("mensajeAccion", data, !response.ok);
+        cargarPedidos();
+      } catch (error) {
+        mostrarMensaje("mensajeAccion", "Error al actualizar estado: " + error.message, true);
+      }
+    }
+
+    async function registrarAbono() { await ejecutarAccionSimple("abono"); }
+    async function registrarPagoFinal() { await ejecutarAccionSimple("pago-final"); }
+    async function marcarEntregado() { await ejecutarAccionSimple("entrega"); }
+    async function cerrarPedido() { await ejecutarAccionSimple("cerrar"); }
+
+    async function ejecutarAccionSimple(ruta) {
+      const id = obtenerAccionId();
+      if (!id) {
+        mostrarMensaje("mensajeAccion", "Debes ingresar un ID de pedido.", true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/${id}/${ruta}`, {
+          method: "PUT"
+        });
+        const data = await response.json();
+        mostrarMensaje("mensajeAccion", data, !response.ok);
+        cargarPedidos();
+      } catch (error) {
+        mostrarMensaje("mensajeAccion", "Error al ejecutar acción: " + error.message, true);
+      }
+    }
+
+    cargarPedidos();
+  </script>
+</body>
+</html>

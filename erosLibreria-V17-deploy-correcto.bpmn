@@ -164,8 +164,7 @@
       <extensionElements>
         <design:stencilid>SequenceFlow</design:stencilid>
       </extensionElements>
-      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${clienteAprueba == false}</conditionExpression>
-    </sequenceFlow>
+      </sequenceFlow>
     <sequenceFlow id="SequenceFlow_6" sourceRef="UserTask_AjustarPropuesta" targetRef="UserTask_EnviarPropuesta">
       <extensionElements>
         <design:stencilid>SequenceFlow</design:stencilid>
@@ -186,8 +185,7 @@
       <extensionElements>
         <design:stencilid>SequenceFlow</design:stencilid>
       </extensionElements>
-      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${abonoRecibido == false}</conditionExpression>
-    </sequenceFlow>
+      </sequenceFlow>
     <sequenceFlow id="SequenceFlow_8" sourceRef="UserTask_GestionarAbonoPendiente" targetRef="UserTask_RegistrarAbono">
       <extensionElements>
         <design:stencilid>SequenceFlow</design:stencilid>
@@ -223,8 +221,7 @@
       <extensionElements>
         <design:stencilid>SequenceFlow</design:stencilid>
       </extensionElements>
-      <conditionExpression xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="tFormalExpression">${pagoFinalRecibido == false}</conditionExpression>
-    </sequenceFlow>
+      </sequenceFlow>
     <sequenceFlow id="SequenceFlow_13" sourceRef="UserTask_GestionarPagoPendiente" targetRef="UserTask_RegistrarPagoFinal">
       <extensionElements>
         <design:stencilid>SequenceFlow</design:stencilid>
